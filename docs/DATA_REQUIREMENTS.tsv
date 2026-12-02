@@ -59,7 +59,7 @@ AG_BACKGROUND	inputs/AG_SAVED_SCORES_ROOT/background/matched_pseudo_junction_sum
 M5_B2B	inputs/M5_B2B	manifest-verified files | corrected-expanded complete-component global region summaries	Runtime stage manifest verification; exact SHA-256 via stage manifest	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
 M5_B2C	inputs/M5_B2C	manifest-verified files | global_rank_eligible site Fisher, rank concordance, adjusted sensitivity	Runtime stage manifest verification; exact SHA-256 via stage manifest	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
 M5_M3D	inputs/M5_M3D	manifest-verified files | source candidate keyed handoff	Runtime stage manifest verification; exact SHA-256 via stage manifest	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
-M5_S11_PLOT	inputs/M5_S11_PLOT or outputs/m5	six exact tsv plot source files	Hashes in 5.motifEnrichment/m5/plot_source.sha256	FS11A FS11B FS11C FS11D FS11E	NONE
+M5_S11_PLOT	inputs/M5_S11_PLOT or outputs/m5	six exact tsv plot source files	Hashes in analysis/02_alternative_splicing/motif_enrichment/m5/plot_source.sha256	FS11A FS11B FS11C FS11D FS11E	NONE
 C311_A_COUNTS	inputs/C311_A_COUNTS	reference digest compatibility region, count	845 bytes SHA256 6b6df1cbf43c465915e5ff6ce673188b5362391d6f429cdd15e32b8edbd5d606	FS21A FS21B C043	NONE
 C311_B_COUNTS	inputs/C311_B_COUNTS	R1/R2 source × 11 selected-HSP bins	6993 bytes SHA256 a823a2ce63b9c7e55bcb2a8b6ba41fdbd73abdc6c81dbf5aa197d0c86fbdd0f4	FS21A FS21B C043	NONE
 C38_A_PROOF	inputs/C38_A_PROOF	historical standalone vector proof	24007 bytes SHA256 d87f3c6e764326c564abf5378a2347a120cba4a90b97a55ce02da4713d311881	FS21A FS21B C043	NONE

@@ -3,7 +3,7 @@
 # See docs/historical-recipes.md for prerequisites and authority.
 
 samples=`ls`
-samplePath=${1:?Usage: bash 2.0.0.multi_to_single.sh FAST5_ROOT}
+samplePath=${1:?Usage: bash historical/legacy/03_epitranscriptome/callers/multi_to_single.sh FAST5_ROOT}
 outPath="data/singleFast5"
 
 for i in ${samples}

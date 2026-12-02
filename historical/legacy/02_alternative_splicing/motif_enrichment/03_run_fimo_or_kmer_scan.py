@@ -7,7 +7,7 @@ Mapping rules:
   ATtRACT:    all regions (U1 all, U2 constitutive exon, U3 non-retained introns)
 
 Usage:
-  python scripts/03_run_fimo_batches.py \
+  python historical/legacy/02_alternative_splicing/motif_enrichment/03_run_fimo_or_kmer_scan.py \
     --motif-dir data/motif_analysis/01_motifs/processed \
     --fasta-dir data/motif_analysis/02_sequences/fasta \
     --output-dir data/motif_analysis/03_fimo \

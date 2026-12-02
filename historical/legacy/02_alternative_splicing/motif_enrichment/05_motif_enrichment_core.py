@@ -3,10 +3,10 @@
 
 Usage:
   # A1 only (RESCUE-ESE rescue_any debug):
-  python 07_motif_enrichment.py --phase phase1 --fisher-only --debug-a1-only
+  python historical/legacy/02_alternative_splicing/motif_enrichment/05_motif_enrichment_core.py --phase phase1 --fisher-only --debug-a1-only
 
   # Full Phase 1 Fisher:
-  python 07_motif_enrichment.py --phase phase1 --fisher-only
+  python historical/legacy/02_alternative_splicing/motif_enrichment/05_motif_enrichment_core.py --phase phase1 --fisher-only
 """
 
 from __future__ import annotations

@@ -13,7 +13,8 @@ samples=`ls alignment/ONT | grep -v "old"`
 bamPath="alignment/ONT/"
 ref="data/transcriptCoverage/isoforms.bed12"
 outPath="data/transcriptCoverage/coverage/"
-coverageFileProcess="script/transcriptCoverage/coverageFileProcess.R"
+coverage_dir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || exit 1
+coverageFileProcess="$coverage_dir/coverage_file_process.R"
 transcript_len="data/transcriptCoverage/transcript_len.RDS"
 
 for i in $samples
@@ -24,6 +25,6 @@ do
 		exit 1
 	fi
 	bedtools intersect -split -wo -s -bed -a ${bamPath}/${i}/${i}.bam -b ${ref} | awk -v OFS="\t" '{print $4,$16,$25}' > "${outPath}/${i}.bed" || exit 1
-	Rscript ${coverageFileProcess} -c "${outPath}/${i}.bed" -l "${transcript_len}" -o "${outPath}" -n "${i}.RDS" || exit 1
+	Rscript "$coverageFileProcess" -c "${outPath}/${i}.bed" -l "${transcript_len}" -o "${outPath}" -n "${i}.RDS" || exit 1
 	rm -- "${outPath}/${i}.bed"
 done

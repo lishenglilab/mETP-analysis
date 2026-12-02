@@ -10,7 +10,7 @@ exact k-mer matching instead.
 Output format is compatible with FIMO merged hits for downstream processing.
 
 Usage:
-  python scripts/03b_run_rescue_ese_kmer.py \
+  python historical/legacy/02_alternative_splicing/motif_enrichment/03b_run_rescue_ese_kmer.py \
     --hexamer-tsv data/motif_analysis/01_motifs/processed/rescue_ese_hexamers.tsv \
     --fasta-dir data/motif_analysis/02_sequences/fasta \
     --output-dir data/motif_analysis/03_fimo \
