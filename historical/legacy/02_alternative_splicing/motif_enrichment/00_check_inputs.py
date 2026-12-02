@@ -2,7 +2,7 @@
 """Check input files and report identified columns and event type distribution.
 
 Usage:
-  python scripts/00_check_inputs.py \
+  python historical/legacy/02_alternative_splicing/motif_enrichment/00_check_inputs.py \
     --event-table data/candidate_events_final.tsv \
     --gtf data/isoforms.gtf \
     --genome-fasta reference/GRCm39.primary_assembly.genome.fa \

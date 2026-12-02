@@ -13,7 +13,7 @@ Addresses QC items 4-10 from prompt_qc.txt:
   QC10: Denominator file generation
 
 Usage:
-  micromamba run -p env python scripts/05_qc_publication.py \
+  micromamba run -p env python historical/legacy/02_alternative_splicing/motif_enrichment/08_candidate_review_and_qc.py \
     --event-table data/candidate_events_final.tsv \
     --all-events data/all_events_qc.tsv \
     --gtf data/isoforms.gtf \

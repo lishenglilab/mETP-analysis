@@ -10,7 +10,7 @@ Extract motif scanning windows from AS events, constitutive exons, and non-retai
 Generates FASTA files and sequence metadata.
 
 Usage:
-  python scripts/02_extract_scan_windows.py \
+  python historical/legacy/02_alternative_splicing/motif_enrichment/02_extract_scan_windows.py \
     --event-table data/candidate_events_final.tsv \
     --gtf data/isoforms.gtf \
     --genome-fasta reference/GRCm39.primary_assembly.genome.fa \

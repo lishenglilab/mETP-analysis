@@ -6,7 +6,7 @@ Reads existing fimo_hits_merged.tsv and sequence_metadata.tsv.
 Does NOT regenerate merged hits or metadata join files.
 
 Usage:
-  python scripts/04b_build_presence_reports_chunked.py \
+  python historical/legacy/02_alternative_splicing/motif_enrichment/04b_build_presence_reports_chunked.py \
     --merged-hits .../fimo_hits_merged.tsv \
     --metadata .../sequence_metadata.tsv \
     --motif-dir .../01_motifs/processed \

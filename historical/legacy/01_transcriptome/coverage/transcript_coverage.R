@@ -9,6 +9,8 @@ saveRDS(transcript_len,"data/transcriptCoverage/transcript_len.RDS")
 
 system("gtfToGenePred alignment/ONT/old/isoforms.gtf data/transcriptCoverage/isoforms.genePred")
 system("genePredToBed data/transcriptCoverage/isoforms.genePred data/transcriptCoverage/isoforms.bed12")
-system("bash script/transcriptCoverage/bedTools.sh")
+script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1L])
+coverage_script <- file.path(dirname(normalizePath(script, mustWork=TRUE)), "bedtools_coverage.sh")
+system2("bash", shQuote(coverage_script))
 
 bed_sub=bed %>% group_by(V4) %>% top_n(1,V25)

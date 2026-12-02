@@ -5,7 +5,7 @@ Converts all motifs to MEME format for FIMO scanning.
 Generates manifest file.
 
 Historical recipe. Run from the repository root with local reference inputs:
-  python 5.motifEnrichment/01_prepare_motif_databases.py --output-dir outputs/motif-prep
+  python historical/legacy/02_alternative_splicing/motif_enrichment/01_prepare_motif_databases.py --output-dir outputs/motif-prep
     --rescue-ese-source RESCUE_ESE_FILE --cisbp-source CISBP_FILE --attract-source ATTRACT_FILE
 """
 

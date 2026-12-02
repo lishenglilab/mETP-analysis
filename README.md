@@ -2,22 +2,26 @@
 
 This repository contains the analysis and plotting code for the mouse direct RNA sequencing and proteogenomics atlas. The code starts at the named expression matrices, caller summaries, transcript annotations, or other saved objects specified for each calculation.
 
-| Code | Scope |
+| Module | Scope |
 |---|---|
-| `analysis/transcriptome/` | Transcript models, SQANTI3 classes, expression specificity, and ONT–Illumina comparisons |
-| `analysis/splicing/` | Alternative-splicing detection, paired PSI summaries, and dominant isoforms |
-| `6.modificationAnalysis/` and `7.modificationSplicing/` | Modification counts, positional distributions, and modification–splicing associations |
-| `4.AlphaGenome/` and `5.motifEnrichment/m5/` | Saved-score comparisons, motif enrichment tables |
-| `analysis/proteogenomics/` and `3.6.classification_of_tdORF_protein_groups/` | ORF classification summaries, abundance, conservation, and protein-group evidence |
-| `8.resourceStatistics/` | Atlas resource figure summaries |
-| `historical/analyses/` | Selected manuscript-related source blocks with documented prerequisites and verification limits |
+| [Transcriptome](analysis/01_transcriptome/) | Transcript models, SQANTI3 classes, expression specificity, and ONT–Illumina comparisons |
+| [Alternative splicing](analysis/02_alternative_splicing/) | ASE detection, PSI, dominant isoforms, saved-score comparisons, and motif enrichment tables |
+| [Epitranscriptome](analysis/03_epitranscriptome/) | Modification counts, positional distributions, and tissue specificity |
+| [Modification and splicing](analysis/04_modification_splicing/) | Modification–splicing associations, H2 analysis, and junction-distance summaries |
+| [Proteogenomics](analysis/05_proteogenomics/) | ORF classification, abundance, conservation, and protein-group evidence |
+| [Functional validation](analysis/06_functional_validation/) | Computational mapping and abundance for selected heart candidates |
+| [Resource statistics](analysis/07_resource_statistics/) | Atlas resource figures and master protein group counts |
+
+[Historical analyses](historical/analyses/) retain selected manuscript-related source blocks. [Historical recipes](docs/historical-recipes.md) describe earlier preparation and exploratory workflows and their prerequisites.
 
 ## Example commands
 
+Run from the repository root.
+
 ```sh
-Rscript analysis/splicing/ase_tissue_counts.R inputs/CT-PSI inputs/META-F2B outputs/ase-counts
-Rscript analysis/proteogenomics/protein_conservation.R inputs/PROT_CONSERVATION outputs/conservation
-python analysis/transcriptome/figure1g.py --plot-source inputs/F1G_COUNTS.tsv --output-dir outputs/f1g
+Rscript analysis/02_alternative_splicing/ase_tissue_counts.R inputs/CT-PSI inputs/META-F2B outputs/ase-counts
+Rscript analysis/05_proteogenomics/protein_conservation.R inputs/PROT_CONSERVATION outputs/conservation
+python analysis/01_transcriptome/figure1g.py --plot-source inputs/F1G_COUNTS.tsv --output-dir outputs/f1g
 ```
 
 The R scripts use packages named in each source, including ggplot2, data.table, tidyverse, rtracklayer, limma, openxlsx, Biostrings and ComplexHeatmap. Python commands use NumPy, pandas, Matplotlib or openpyxl as specified by the entrypoint. Saved-score statistics also use SciPy and statsmodels. Use a fresh output directory and the input schema listed for the command.
