@@ -7,7 +7,7 @@ This repository contains the analysis and plotting code for the mouse direct RNA
 | `analysis/transcriptome/` | Transcript models, SQANTI3 classes, expression specificity, and ONT–Illumina comparisons |
 | `analysis/splicing/` | Alternative-splicing detection, paired PSI summaries, and dominant isoforms |
 | `6.modificationAnalysis/` and `7.modificationSplicing/` | Modification counts, positional distributions, and modification–splicing associations |
-| `4.AlphaGenome/` and `5.motifEnrichment/m5/` | Saved-score comparisons, motif enrichment tables, and S11 plots |
+| `4.AlphaGenome/` and `5.motifEnrichment/m5/` | Saved-score comparisons, motif enrichment tables |
 | `analysis/proteogenomics/` and `3.6.classification_of_tdORF_protein_groups/` | ORF classification summaries, abundance, conservation, and protein-group evidence |
 | `8.resourceStatistics/` | Atlas resource figure summaries |
 | `historical/analyses/` | Selected manuscript-related source blocks with documented prerequisites and verification limits |
