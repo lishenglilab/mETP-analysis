@@ -1,15 +1,29 @@
 #!/bin/bash
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
+# Run only from a disposable working copy of the historical directory layout.
+if [ "${METP_HISTORICAL_SCRATCH:-}" != "$(pwd -P)" ]; then
+    echo "Set METP_HISTORICAL_SCRATCH to the absolute path of the current scratch directory." >&2
+    exit 1
+fi
+set -o noclobber
+set -o pipefail
 
-samples=`ls /mnt/data/yvzeng/mouseDRS/alignment/ONT | grep -v "old"`
-bamPath="/mnt/data/yvzeng/mouseDRS/alignment/ONT/"
-ref="/mnt/data/yvzeng/mouseDRS/data/transcriptCoverage/isoforms.bed12"
-outPath="/mnt/data/yvzeng/mouseDRS/data/transcriptCoverage/coverage/"
-coverageFileProcess="/mnt/data/yvzeng/mouseDRS/script/transcriptCoverage/coverageFileProcess.R"
-transcript_len="/mnt/data/yvzeng/mouseDRS/data/transcriptCoverage/transcript_len.RDS"
+samples=`ls alignment/ONT | grep -v "old"`
+bamPath="alignment/ONT/"
+ref="data/transcriptCoverage/isoforms.bed12"
+outPath="data/transcriptCoverage/coverage/"
+coverageFileProcess="script/transcriptCoverage/coverageFileProcess.R"
+transcript_len="data/transcriptCoverage/transcript_len.RDS"
 
 for i in $samples
 do
-	bedtools intersect -split -wo -s -bed -a ${bamPath}/${i}/${i}.bam -b ${ref} | awk -v OFS="\t" '{print $4,$16,$25}' > ${outPath}/${i}.bed
-	Rscript ${coverageFileProcess} -c ${outPath}/${i}.bed -l ${transcript_len} -o ${outPath} -n ${i}.RDS
-	rm ${outPath}/${i}.bed
+	if [ -e "${outPath}/${i}.bed" ] || [ -L "${outPath}/${i}.bed" ] ||
+	   [ -e "${outPath}/${i}.RDS" ] || [ -L "${outPath}/${i}.RDS" ]; then
+		echo "Refusing to replace existing coverage output for ${i}" >&2
+		exit 1
+	fi
+	bedtools intersect -split -wo -s -bed -a ${bamPath}/${i}/${i}.bam -b ${ref} | awk -v OFS="\t" '{print $4,$16,$25}' > "${outPath}/${i}.bed" || exit 1
+	Rscript ${coverageFileProcess} -c "${outPath}/${i}.bed" -l "${transcript_len}" -o "${outPath}" -n "${i}.RDS" || exit 1
+	rm -- "${outPath}/${i}.bed"
 done

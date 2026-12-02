@@ -1,12 +1,14 @@
 #!/bin/bash
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 
 samples=`ls`
-ref_fa="/dssg/home/acct-medlsl/medlsl-user1/reference/mouseDRS/isoforms.fa"
+ref_fa="reference/isoforms.fa"
 
 for i in ${samples}
 do
-fast5_dir="/dssg/home/acct-medlsl/medlsl-user1/Project/mouseDRS/data/singleFast5"/${i}
-out_dir="/dssg/home/acct-medlsl/medlsl-user1/Project/mouseDRS/data/m5c/"${i}
+fast5_dir="data/singleFast5"/${i}
+out_dir="data/m5c/"${i}
 out_name=${out_dir}/m5c_result
 stat_file=${out_name}.5mC.tombo.stats
 mkdir -p ${out_dir}

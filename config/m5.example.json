@@ -1,0 +1,4 @@
+{
+  "stage_dirs": {"M1B2B":"inputs/M1B2B","M1B2C":"inputs/M1B2C","M3D":"inputs/M3D"},
+  "stage_manifests": {"M1B2B":"inputs/M1B2B/OUTPUT_SHA256SUMS.tsv","M1B2C":"inputs/M1B2C/OUTPUT_SHA256SUMS.tsv","M3D":"inputs/M3D/OUTPUT_SHA256SUMS.tsv"}
+}

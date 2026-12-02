@@ -1,9 +1,13 @@
-"""Motif enrichment analysis helper script. See README.md for inputs and outputs."""
+"""Historical supplementary-table generator.
+
+The corrected R2 Table S3 route is ``m5/compute_s3.py``. This generator is
+kept for source history and is not a default release command.
+
+See docs/historical-recipes.md for the scratch layout. The table directory must be new."""
 
 from __future__ import annotations
 
 import math
-import shutil
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -845,15 +849,12 @@ def build_readme(qc: pd.DataFrame, stat_qc: pd.DataFrame, xlsx_generated: bool) 
 
 
 def main() -> None:
-    if OUTDIR.exists():
-        shutil.rmtree(OUTDIR)
-    OUTDIR.mkdir(parents=True, exist_ok=True)
-
     for _, path in INPUT_SPECS:
         if not path.exists():
             raise FileNotFoundError(path)
     if not WHITELIST_PATH.exists():
         raise FileNotFoundError(WHITELIST_PATH)
+    OUTDIR.mkdir(mode=0o700, exist_ok=False)
 
     parts = [read_and_standardize(path, module) for module, path in INPUT_SPECS]
     combined = pd.concat(parts, ignore_index=True, sort=False)

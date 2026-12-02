@@ -1,14 +1,16 @@
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 ####transcription activity
 options(scipen = 200)
-bed <- data.table::fread("/home/public/reference/fantom/mm9.cage_peak_phase1and2combined_coord.bed", 
+bed <- data.table::fread("reference/fantom/mm9.cage_peak_phase1and2combined_coord.bed",
                          header = F, data.table = F, check.names = F)
 # modify format
 bed <- bed[, c(1:6)]
 bed$V4 <- "CAGE"
 bed$V5 <- 0
-write.table(bed, "~/Project/mouseDRS/data/process/cage_chromatin_state/mm9.cage_peak_modify.bed", sep = "\t", row.names = F, col.names = F, quote = F)
+write.table(bed, "data/process/cage_chromatin_state/mm9.cage_peak_modify.bed", sep = "\t", row.names = F, col.names = F, quote = F)
 
-gtf <- import("~/Project/mouseDRS/data/RNAseq/isoforms.gtf")
+gtf <- import("data/RNAseq/isoforms.gtf")
 
 # extract transcript information
 index <- which(gtf$type == "transcript") # extract transcript index
@@ -45,11 +47,11 @@ colnames(transcript_negative_TSS_bed) <- ""
 transcript_TSS_bed <- rbind(transcript_positive_TSS_bed, transcript_negative_TSS_bed)
 
 # export bed
-write.table(transcript_TSS_bed, "~/Project/mouseDRS/data/process/cage_chromatin_state/gtf_transcript_TSS.bed", 
+write.table(transcript_TSS_bed, "data/process/cage_chromatin_state/gtf_transcript_TSS.bed",
             sep = "\t", col.names = F, row.names = F, quote = F)
 
 # extract transcript information
-gtf <- import("~/Project/mouseDRS/data/RNAseq/isoforms.gtf")
+gtf <- import("data/RNAseq/isoforms.gtf")
 index <- which(gtf$type == "transcript") # extract transcript index
 gtf <- data.frame(Gene_Id = gtf$gene_id[index],
                   Transcript_Id = gtf$transcript_id[index],
@@ -91,29 +93,29 @@ colnames(gene_negative_TSS_bed) <- ""
 gene_TSS_bed <- rbind(gene_positive_TSS_bed, gene_negative_TSS_bed)
 
 # export bed
-write.table(gene_TSS_bed, "~/Project/mouseDRS/data/process/cage_chromatin_state/gtf_gene_TSS.bed", sep = "\t", col.names = F, row.names = F, quote = F)
+write.table(gene_TSS_bed, "data/process/cage_chromatin_state/gtf_gene_TSS.bed", sep = "\t", col.names = F, row.names = F, quote = F)
 
 #chromatin state bed export
-stateAnno <- data.table::fread("/home/public/reference/roadMap/mouse/state_annotation_processed.tsv", 
+stateAnno <- data.table::fread("reference/roadMap/mouse/state_annotation_processed.tsv",
                                header = T, data.table = F, check.names = F)
 stateAnno$state_order_by_group <- stateAnno$state_order_by_group + 1
 stateAnno$mneumonics <- paste0(stateAnno$state_order_by_group,"_",stateAnno$mneumonics)
 transcript_activation <- c("OpenC","enhancers","WkEnh","TxEnh","Tx","TxEx","TxWk","BivProm","Prom","TSS")
 transcript_activation <- stateAnno$mneumonics[stateAnno$group %in% transcript_activation]
 
-data <- data.table::fread("/home/public/reference/roadMap/mouse/mm10_100_segments_segments.bed.gz", 
+data <- data.table::fread("reference/roadMap/mouse/mm10_100_segments_segments.bed.gz",
                           header = F, data.table = F, check.names = F)
 active_transcription <- c("1_TssA", "5_Tx5'", "6_Tx", "7_Tx3'", "9_TxReg", "10_TxEnh5'", "11_TxEnh3'", "13_EnhA1", "14_EnhA2", "23_PromBiv")
 data_filtered <- data[data$V4 %in% transcript_activation,]
 data_filtered$V2 <- data_filtered$V2 + 1
 data_filtered$V3 <- data_filtered$V3 + 1
-write.table(data_filtered, "~/Project/mouseDRS/data/process/cage_chromatin_state/mm10_chromatin_state.bed", 
+write.table(data_filtered, "data/process/cage_chromatin_state/mm10_chromatin_state.bed",
             sep = "\t", col.names = F, row.names = F, quote = F)
 
 
 # import transcript intersect data
-gtf_transcript_cage <- data.table::fread("~/Project/mouseDRS/data/process/cage_chromatin_state/gtf_transcript_TSS_CAGE_intersect", header = F, data.table = F, check.names = F)
-chromatin <- data.table::fread("~/Project/mouseDRS/data/process/cage_chromatin_state/gtf_gene_TSS_chromatin_intersect", header = F, data.table = F, check.names = F)
+gtf_transcript_cage <- data.table::fread("data/process/cage_chromatin_state/gtf_transcript_TSS_CAGE_intersect", header = F, data.table = F, check.names = F)
+chromatin <- data.table::fread("data/process/cage_chromatin_state/gtf_gene_TSS_chromatin_intersect", header = F, data.table = F, check.names = F)
 
 ## CAGE intersection
 transcript_cage <- gtf_transcript_cage
@@ -135,12 +137,12 @@ gene_roadmap_summary <- gene_roadmap_summary %>%
   group_by(Gene_id) %>% 
   summarise(Intersected_chromatin_state = paste(unique(Intersected_chromatin_state), collapse = "; "))
 
-gtf <- import("~/Project/mouseDRS/data/RNAseq/isoforms.gtf") %>% as.data.frame()
+gtf <- import("data/RNAseq/isoforms.gtf") %>% as.data.frame()
 gtf <- gtf[grep("^chr",gtf$seqnames),]
 
 transcript_info <- gtf[,c("gene_id","transcript_id")] %>% na.omit() %>% unique()
 
-TPM <- readRDS("~/Project/mouseDRS/data/1.Expression/TPM.RDS")
+TPM <- readRDS("data/1.Expression/TPM.RDS")
 transcript <- TPM[["transcript"]][["L"]]
 transcript$ID <- substr(transcript$ID,1,regexpr("_",transcript$ID) - 1)
 transcript_info <- transcript_info[transcript_info$transcript_id %in% transcript$ID,]
@@ -167,10 +169,10 @@ info <- list(gene = list(known = transcript_info[grep("^ENSMU",transcript_info$g
                                                        c("transcript_id","Status")] %>% 
                                  unique()))
 
-saveRDS(transcript_info,"~/Project/mouseDRS/data/process/cage_chromatin_state/transcript_info.RDS")
-saveRDS(info,"~/Project/mouseDRS/data/process/cage_chromatin_state/info.RDS")
+saveRDS(transcript_info,"data/process/cage_chromatin_state/transcript_info.RDS")
+saveRDS(info,"data/process/cage_chromatin_state/info.RDS")
 
-info <- readRDS("~/Project/mouseDRS/data/process/cage_chromatin_state/info.RDS")
+info <- readRDS("data/process/cage_chromatin_state/info.RDS")
 
 known_trans <- table(info[["transcript"]][["known"]]$Status) %>% 
   as.data.frame() %>% mutate(ratio = Freq / sum(Freq))
@@ -184,7 +186,7 @@ myLabel_known <- as.vector(known_trans$Var1)
 myLabel_known <- paste0(myLabel_known, "(",known_trans$Freq," ",round(known_trans$ratio * 100, 2), "%)") 
 
 
-pdf("~/Project/mouseDRS/result/plot/1.4.cage_chromatin_state.pdf",height = 4,width = 7)
+pdf("result/plot/1.4.cage_chromatin_state.pdf",height = 4,width = 7)
 ggplot(data = novel_trans, mapping = aes(x = 'Content', y = Freq, fill = Var1)) + 
   geom_bar(stat = 'identity', position = 'stack',width = 1) + 
   coord_polar(theta = 'y')+theme_classic()+
@@ -209,7 +211,7 @@ known_trans$type <- "Annotate"
 novel_trans$type <- "Unannotate"
 cage_chromatin <- rbind(known_trans,novel_trans)
 
-pdf("~/Project/mouseDRS/result/plot/1.4.1.cage_chromatin_state.pdf",height = 4,width = 6)
+pdf("result/plot/1.4.1.cage_chromatin_state.pdf",height = 4,width = 6)
 ggplot(data = cage_chromatin, mapping = aes(x = type, y = ratio, fill = Var1)) + 
   geom_bar(stat = 'identity', position = 'stack',width = 1,color = "white") + 
   coord_polar(theta = 'y')+theme_classic()+

@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 """Run RESCUE-ESE exact 6-mer matching on exon-derived regions.
 
 RESCUE-ESE hexamers cannot be reliably detected by FIMO at p<1e-4

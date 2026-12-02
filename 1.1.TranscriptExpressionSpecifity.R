@@ -1,10 +1,12 @@
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 library(plyr)
 library(tidyverse)
 library(rtracklayer)
 library(ComplexHeatmap)
 library(circlize)
 
-TPM <- readRDS("~/Project/mouseDRS/data/1.Expression/TPM.RDS")
+TPM <- readRDS("data/1.Expression/TPM.RDS")
 
 transcript <- TPM[["transcript"]][["L"]]
 transcript$ID <- substr(transcript$ID,1,regexpr("_",transcript$ID) - 1)
@@ -13,7 +15,7 @@ transcript$ID <- NULL
 
 transcript <- transcript[rowSums(transcript > 0.1) >= 3,]
 
-group <- openxlsx::read.xlsx("~/Project/mouseDRS/data/Samples.xlsx")
+group <- openxlsx::read.xlsx("data/Samples.xlsx")
 group$Organ_name <- ifelse(group$Gender == "Neonatal",paste0(group$Organ_name,"_",group$Gender),group$Organ_name)
 transcript <- t(transcript[,group$Sample_id])
 
@@ -44,8 +46,8 @@ rt$Ratio[rt$Ratio == Inf] <- max(rt$Ratio[rt$Ratio != Inf])
 rt$log2_Ratio <- log2(rt$Ratio)
 rt$log2_Ratio[rt$log2_Ratio > 7] <- 7
 
-saveRDS(rt,"~/Project/mouseDRS/data/process/rt.RDS")
-rt <- readRDS("~/Project/mouseDRS/data/process/rt.RDS")
+saveRDS(rt,"data/process/rt.RDS")
+rt <- readRDS("data/process/rt.RDS")
 
 rt$score_sec <- cut(rt$Specificity_Score,breaks = c(-Inf,1,Inf),labels = c("<1",">=1"))
 rt$ratio_sec <- cut(rt$Ratio,breaks = c(-Inf,2,Inf),labels = c("<2",">=2"))
@@ -54,7 +56,7 @@ section <- table(rt$score_sec,rt$ratio_sec) %>% as.data.frame()
 names(section) <- c("Specificity_Score","Ratio","Freq")
 section$ratio <- section$Freq / nrow(TPM[["transcript"]][["L"]])
 
-pdf("~/Project/mouseDRS/result/plot/2.0.specificityScore.pdf",height = 5,width = 6)
+pdf("result/plot/2.0.specificityScore.pdf",height = 5,width = 6)
 ggplot(rt,aes(y = Specificity_Score,x = log2_Ratio)) + 
   stat_density_2d(
     geom = "raster",

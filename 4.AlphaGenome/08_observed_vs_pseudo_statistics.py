@@ -150,7 +150,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     base = args.analysis_dir
     outdir = args.outdir if args.outdir is not None else base / "statistics"
-    outdir.mkdir(parents=True, exist_ok=True)
+    outdir.mkdir(parents=True, exist_ok=False)
 
     obs_path = base / "scores/drs_junction_alphagenome_scores.tsv"
     pseudo_path = base / "scores/pseudo_junction_alphagenome_scores.tsv"
