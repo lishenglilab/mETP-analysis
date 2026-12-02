@@ -504,37 +504,42 @@ def plot_panel_J(table_dir: Path, out_dir: Path, formats: list[str]) -> None:
     plt.close(fig)
 
 
-PANEL_FUNCTIONS = [
-    plot_panel_A,
-    plot_panel_A2,
-    plot_panel_B1,
-    plot_panel_B2,
-    plot_panel_B3,
-    plot_panel_C,
-    plot_panel_D,
-    plot_panel_E,
-    plot_panel_F,
-    plot_panel_G,
-    plot_panel_H,
-    plot_panel_I,
-    plot_panel_J,
-]
+PANELS = {
+    'S20C': (plot_panel_A, 'FigS_A_protein_denominator_clarification.plot_data.tsv'),
+    'S20D': (plot_panel_B1, 'FigS_B1_uniprot_accession_detection_overlap.plot_data.tsv'),
+    'S20E': (plot_panel_B2, 'FigS_B2_uniprot_master_status_transition.plot_data.tsv'),
+    'S20F': (plot_panel_B3, 'FigS_B3_searchC_group_context_for_searchU_accessions.plot_data.tsv'),
+    'S20G': (plot_panel_C, 'FigS_C_PD_mapping_peptide_class_donut.plot_data.tsv'),
+    'S20H': (plot_panel_E, 'FigS_E_searchU_overlap_validation_predicted_only.plot_data.tsv'),
+    'S20I': (plot_panel_F, 'FigS_F_claim_strength_partition.plot_data.tsv'),
+    'S20J': (plot_panel_G, 'FigS_G_qvalue_retention_predicted_only_supported.plot_data.tsv'),
+    'S20K': (plot_panel_H, 'FigS_H_groupInfo_based_recurrence_SearchU_vs_SearchC.plot_data.tsv'),
+    'S20L': (plot_panel_I, 'FigS_I_short_orf_claim_strength_by_length_bin.plot_data.tsv'),
+    'S20M': (plot_panel_J, 'FigS_J_short_orf_qvalue_retention_by_length_bin.plot_data.tsv'),
+    'database-inflation-qc': (plot_panel_D, 'FigS_D_database_inflation.plot_data.tsv'),
+    'archived-search-depth': (plot_panel_A2, 'FigS_A2_searchU_vs_searchC_peptide_PSM_depth.plot_data.tsv'),
+}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--table-dir", type=Path, default=Path("data/example_tables"), help="Directory containing compact input TSV tables.")
-    parser.add_argument("--out-dir", type=Path, default=Path("results/figures"), help="Directory for generated figures and plot_data TSV files.")
-    parser.add_argument("--formats", default="pdf,png,svg", help="Comma-separated output formats: pdf,png,svg.")
-    parser.add_argument("--overwrite", action="store_true", help="Accepted for pipeline compatibility; figure files are overwritten by default.")
+    parser = argparse.ArgumentParser(description="Render selected S20 panels from named saved plot tables.")
+    parser.add_argument("--table-dir", type=Path, required=True)
+    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--panel", choices=PANELS, action="append", required=True)
+    parser.add_argument("--formats", default="pdf", help="Comma-separated output formats.")
     args = parser.parse_args()
-
-    configure_matplotlib()
+    selected = [PANELS[name] for name in dict.fromkeys(args.panel)]
+    required = {filename for _, filename in selected}
+    if "S20I" in args.panel:
+        required.add("claim_strength_partition_criteria_short.tsv")
+    missing = sorted(filename for filename in required if not (args.table_dir / filename).is_file())
+    if missing:
+        parser.error(f"Missing archived plot data: {', '.join(missing)}")
     formats = parse_formats(args.formats)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    for func in PANEL_FUNCTIONS:
-        func(args.table_dir, args.out_dir, formats)
-    print(f"[DONE] Wrote reviewer-response figures to {args.out_dir}")
+    args.out_dir.mkdir(parents=True, exist_ok=False)
+    configure_matplotlib()
+    for render, _ in selected:
+        render(args.table_dir, args.out_dir, formats)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+# Local data, results, environments, and credentials
+/data/
+/inputs/
+/results/
+/outputs/
+/scratch/
+/config/*.local.json
+/config/private/
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+*.Rhistory
+.Rproj.user/
+__pycache__/
+.pytest_cache/
+.venv/

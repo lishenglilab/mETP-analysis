@@ -1,5 +1,11 @@
 #!/usr/bin/env python
-"""Extract motif scanning windows from AS events, constitutive exons, and non-retained introns.
+"""Historical pre-correction window extractor.
+
+This file is retained for provenance and is not the default R2 M5 route.
+The release route starts from the signed M1B2B/M1B2C/M3D stage outputs and
+the 4,144-key assembly in ``m5/compute_s3.py``.
+
+Extract motif scanning windows from AS events, constitutive exons, and non-retained introns.
 
 Generates FASTA files and sequence metadata.
 

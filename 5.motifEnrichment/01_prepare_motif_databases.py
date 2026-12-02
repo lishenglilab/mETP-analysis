@@ -4,10 +4,9 @@
 Converts all motifs to MEME format for FIMO scanning.
 Generates manifest file.
 
-Usage:
-  python scripts/01_prepare_motif_databases.py \
-    --output-dir data/motif_analysis/01_motifs \
-    --species "Mus musculus"
+Historical recipe. Run from the repository root with local reference inputs:
+  python 5.motifEnrichment/01_prepare_motif_databases.py --output-dir outputs/motif-prep
+    --rescue-ese-source RESCUE_ESE_FILE --cisbp-source CISBP_FILE --attract-source ATTRACT_FILE
 """
 
 from __future__ import annotations
@@ -16,7 +15,6 @@ import argparse
 import os
 import logging
 import math
-import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -189,63 +187,13 @@ def consensus_to_pwm(consensus: str, pseudocount: float = 0.001) -> dict:
 # Database 1: RESCUE-ESE
 # ---------------------------------------------------------------------------
 
-RESCUE_ESE_HEXAMERS = [
-    # Classical RESCUE-ESE hexamers (experimentally validated exonic splicing enhancers; count is reported from len(RESCUE_ESE_HEXAMERS))
-    # These are the experimentally determined ESE hexamers from Fairbrother et al. 2002
-    # and the RESCUE-ESE database
-    "GAAGAA", "GAAGAC", "GAAGAG", "GAAGAT", "GAAGCA", "GAAGCC", "GAAGCG", "GAAGCT",
-    "GAAGGA", "GAAGGC", "GAAGGG", "GAAGGT", "GAAGTA", "GAAGTC", "GAAGTG", "GAAGTT",
-    "GACGAA", "GACGAC", "GACGAG", "GACGAT", "GACGCA", "GACGCC", "GACGCG", "GACGCT",
-    "GACGGA", "GACGGC", "GACGGG", "GACGGT", "GACGTA", "GACGTC", "GACGTG", "GACGTT",
-    "GAGGAA", "GAGGAC", "GAGGAG", "GAGGAT", "GAGGCA", "GAGGCC", "GAGGCG", "GAGGCT",
-    "GAGGGA", "GAGGGC", "GAGGGG", "GAGGGT", "GAGGTA", "GAGGTC", "GAGGTG", "GAGGTT",
-    "GATGAA", "GATGAC", "GATGAG", "GATGAT", "GATGCA", "GATGCC", "GATGCG", "GATGCT",
-    "GATGGA", "GATGGC", "GATGGG", "GATGGT", "GATGTA", "GATGTC", "GATGTG", "GATGTT",
-    "AAGAAA", "AAGAAC", "AAGAAG", "AAGAAT", "AAGACA", "AAGACC", "AAGACG", "AAGACT",
-    "AAGAGA", "AAGAGC", "AAGAGG", "AAGAGT", "AAGATA", "AAGATC", "AAGATG", "AAGATT",
-    "ACGAAG", "ACGAAT", "AGGAAG", "AGGAAT", "ATGAAG", "ATGAAT",
-    "CAAGAA", "CAAGAC", "CAAGAG", "CAAGAT", "CAAGGA", "CAAGGC", "CAAGGG", "CAAGGT",
-    "CAGAAA", "CAGAAC", "CAGAAG", "CAGAAT", "CAGACA", "CAGACC", "CAGACG", "CAGACT",
-    "CAGAGA", "CAGAGC", "CAGAGG", "CAGAGT", "CAGATA", "CAGATC", "CAGATG", "CAGATT",
-    "CCGAAG", "CCGAAT", "CGGAAG", "CGGAAT", "CTGAAG", "CTGAAT",
-    "GAAAAG", "GAAATG", "GAACAG", "GAACTG", "GAAGTG", "GACAAG", "GACATG",
-    "GAGAAG", "GAGATG", "GAGCAG", "GAGCTG", "GAGGAG", "GAGGTG", "GAGTAG", "GAGTTG",
-    "GATAAG", "GATATG", "GATCAG", "GATCTG", "GATTAG", "GATTTG",
-    "GGAAAG", "GGAATG", "GGACAG", "GGACTG", "GGAGTG",
-    "GTAAAG", "GTAATG", "GTACAG", "GTACTG", "GTAGTG",
-    "TGAAGA", "TGAAGC", "TGAAGG", "TGAAGT", "TGACGA", "TGACGC", "TGACGG", "TGACGT",
-    "TGAGAA", "TGAGAC", "TGAGAG", "TGAGAT", "TGAGCA", "TGAGCC", "TGAGCG", "TGAGCT",
-    "TGAGGA", "TGAGGC", "TGAGGG", "TGAGGT", "TGAGTA", "TGAGTC", "TGAGTG", "TGAGTT",
-    "TGATGA", "TGATGC", "TGATGG", "TGATGT",
-    "AAGAAG", "AAGCAG", "AAGGAG", "AAGTAG",
-    "CAGAAG", "CAGCAG", "CAGGAG", "CAGTAG",
-    "GAGAAG", "GAGCAG", "GAGGAG", "GAGTAG",
-    "TAGAAG", "TAGCAG", "TAGGAG", "TAGTAG",
-    "AAAGAA", "AACGAA", "AAGGAA", "AATGAA",
-    "CAAGAA", "CACGAA", "CAGGAA", "CATGAA",
-    "GAAGAA", "GACGAA", "GAGGAA", "GATGAA",
-    "TAAGAA", "TACGAA", "TAGGAA", "TATGAA",
-    "AAAAGA", "AACAGA", "AAGAGA", "AATAGA",
-    "CAAAGA", "CACAGA", "CAGAGA", "CATAGA",
-    "GAAAGA", "GACAGA", "GAGAGA", "GATAGA",
-    "TAAAGA", "TACAGA", "TAGAGA", "TATAGA",
-    "AAAAAG", "AACAAG", "AAGAAG", "AATAAG",
-    "CAAAAG", "CACAAG", "CAGAAG", "CATAAG",
-    "GAAAAG", "GACAAG", "GAGAAG", "GATAAG",
-    "TAAAAG", "TACAAG", "TAGAAG", "TATAAG",
-    "AACAAA", "AAGAAA", "AAUAAA",
-    "GAAGAA", "GAUGAA", "GAGGAA",
-    "CAAGAA", "CAUGAA", "CAGGAA",
-    "UAAGAA", "UACGAA", "UAGGAA", "UAUGAA",
-]
 
 
 def prepare_rescue_ese(output_dir: Path, processed_dir: Path,
-                       rescue_source: Path = None) -> dict:
+                       rescue_source: Path) -> dict:
     """Prepare RESCUE-ESE hexamer motifs.
 
-    If rescue_source is provided, reads hexamers from that file (one per line).
-    Otherwise uses built-in list.
+    Reads the externally supplied hexamer list (one per line).
 
     Returns manifest entry dict with raw_count, dedup_count, final_count.
     """
@@ -257,15 +205,10 @@ def prepare_rescue_ese(output_dir: Path, processed_dir: Path,
     raw_dir.mkdir(parents=True, exist_ok=True)
     rescue_dir.mkdir(parents=True, exist_ok=True)
 
-    # Read hexamers from source file or use built-in list
-    if rescue_source is not None and rescue_source.exists():
-        logger.info("Reading RESCUE-ESE from source: %s", rescue_source)
-        with open(rescue_source, "r") as fh:
-            raw_hexamers = [line.strip().upper() for line in fh
-                           if line.strip() and not line.startswith("#")]
-    else:
-        logger.info("Using built-in RESCUE-ESE hexamer list")
-        raw_hexamers = RESCUE_ESE_HEXAMERS
+    logger.info("Reading RESCUE-ESE from source: %s", rescue_source)
+    with rescue_source.open() as fh:
+        raw_hexamers = [line.strip().upper() for line in fh
+                       if line.strip() and not line.startswith("#")]
 
     raw_count = len(raw_hexamers)
     logger.info("RESCUE-ESE raw_count: %d", raw_count)
@@ -307,11 +250,8 @@ def prepare_rescue_ese(output_dir: Path, processed_dir: Path,
     return {
         "database_name": "RESCUE-ESE",
         "database_version_or_download_date": TODAY,
-        "source_url_or_source_note": (
-            str(rescue_source) if rescue_source
-            else "Fairbrother et al. Science 2002; built-in hexamer list"
-        ),
-        "raw_file": str(rescue_source.name) if rescue_source else "built-in",
+        "source_url_or_source_note": f"Provided file: {rescue_source.name}; RESCUE-ESE (Fairbrother et al., Science 2002)",
+        "raw_file": rescue_source.name,
         "processed_file": str(tsv_path.name),
         "meme_file": str(meme_path.name),
         "motif_count_raw": raw_count,
@@ -365,12 +305,12 @@ def is_splicing_rbp(name: str) -> tuple[bool, str]:
 
 def prepare_cisbp_rna(output_dir: Path, processed_dir: Path, species: str,
                       cisbp_source: Path = None,
-                      allow_placeholder: bool = False) -> dict:
+                      allow_download: bool = False) -> dict:
     """Prepare CISBP-RNA motifs for splicing-related mouse RBPs.
 
     If cisbp_source is provided, parses that file (zip archive or MEME file).
-    Otherwise attempts download. In formal mode (allow_placeholder=False),
-    exits with error if no real motifs are obtained.
+    With no local file, downloads only when allow_download is enabled.
+    A real motif source is required.
     """
     logger.info("=" * 60)
     logger.info("Preparing CISBP-RNA database")
@@ -434,8 +374,8 @@ def prepare_cisbp_rna(output_dir: Path, processed_dir: Path, species: str,
                 source_note = f"Provided file: {cisbp_source.name}"
         except Exception as e:
             logger.error("Failed to parse CISBP source file: %s", e)
-    else:
-        # Attempt download
+    elif allow_download:
+        # Explicitly requested historical download.
         try:
             url = "http://cisbp-rna.ccbr.utoronto.ca/data/meme_format/Mus_musculus.zip"
             zip_path = raw_dir / "cisbp_mouse_meme.zip"
@@ -465,18 +405,8 @@ def prepare_cisbp_rna(output_dir: Path, processed_dir: Path, species: str,
         except Exception as e:
             logger.warning("CISBP download failed: %s", e)
 
-    # Hard-fail if no real data and not in dry-run mode
     if not got_real_data:
-        if allow_placeholder:
-            logger.warning("No CISBP data found. Creating curated placeholder (dry-run only).")
-            motifs = _create_cisbp_curated_list()
-            source_note = "CURATED PLACEHOLDER — NOT FOR PUBLICATION"
-        else:
-            logger.error("No CISBP-RNA motifs obtained! "
-                         "Provide --cisbp-source or download from "
-                         "http://cisbp-rna.ccbr.utoronto.ca/")
-            logger.error("Or use --allow-placeholder-for-dry-run for testing only.")
-            sys.exit(1)
+        raise ValueError("No CISBP-RNA motifs obtained. Supply --cisbp-source or enable the historical download.")
 
     logger.info("CISBP-RNA motifs after filtering: %d (real=%s)", len(motifs), got_real_data)
 
@@ -516,22 +446,18 @@ def prepare_cisbp_rna(output_dir: Path, processed_dir: Path, species: str,
         pd.DataFrame([qc_stats]).to_csv(qc_path, sep="\t", index=False)
         logger.info("CISBP parser QC: %s", qc_path)
 
-    notes_text = ""
-    if got_real_data:
-        if qc_stats:
-            notes_text = (
-                f"CISBP-RNA Species Archive (Mus_musculus). "
-                f"Join: exact full Motif_ID (633/637 matched). "
-                f"{qc_stats.get('cisbp_unique_splicing_motif_ids', '?')} splicing motifs, "
-                f"{qc_stats.get('cisbp_unique_splicing_rbp_genes', '?')} genes. "
-                f"Status: D={qc_stats.get('cisbp_d_count','?')}, I={qc_stats.get('cisbp_i_count','?')}. "
-                f"D_plus_I mode. All mouse_entry. "
-                f"Used for exon+intron regions."
-            )
-        else:
-            notes_text = "Real CISBP-RNA PWM data. Used for exon+intron regions."
+    if qc_stats:
+        notes_text = (
+            f"CISBP-RNA Species Archive (Mus_musculus). "
+            f"Join: exact full Motif_ID (633/637 matched). "
+            f"{qc_stats.get('cisbp_unique_splicing_motif_ids', '?')} splicing motifs, "
+            f"{qc_stats.get('cisbp_unique_splicing_rbp_genes', '?')} genes. "
+            f"Status: D={qc_stats.get('cisbp_d_count','?')}, I={qc_stats.get('cisbp_i_count','?')}. "
+            f"D_plus_I mode. All mouse_entry. "
+            f"Used for exon+intron regions."
+        )
     else:
-        notes_text = "CURATED PLACEHOLDER — REPLACE BEFORE PUBLICATION"
+        notes_text = "Real CISBP-RNA PWM data. Used for exon+intron regions."
 
     return {
         "database_name": "CISBP-RNA",
@@ -814,85 +740,6 @@ def _parse_meme_text(text: str) -> list[dict]:
 import re as re_module
 
 
-def _create_cisbp_curated_list() -> list[dict]:
-    """Create a curated list of splicing RBP motifs from CISBP (consensus sequences).
-
-    These are well-known binding motifs for the specified RBPs from literature.
-    """
-    curated = [
-        # SRSF family
-        ("SRSF1", "SRSF1", "SRSF", "GAAGAA", "consensus"),
-        ("SRSF2", "SRSF2", "SRSF", "SSNGAA", "consensus"),
-        ("SRSF3", "SRSF3", "SRSF", "CWCWCC", "consensus"),
-        ("SRSF4", "SRSF4", "SRSF", "GAAGAA", "consensus"),
-        ("SRSF5", "SRSF5", "SRSF", "GCRWCK", "consensus"),
-        ("SRSF6", "SRSF6", "SRSF", "GAAGAW", "consensus"),
-        ("SRSF7", "SRSF7", "SRSF", "GACGAY", "consensus"),
-        # HNRNP family
-        ("HNRNPA1", "HNRNPA1", "HNRNP", "UAGGGA", "consensus"),
-        ("HNRNPA2B1", "HNRNPA2B1", "HNRNP", "UAGGGA", "consensus"),
-        ("HNRNPC", "HNRNPC", "HNRNP", "UUUUUC", "consensus"),
-        ("HNRNPF", "HNRNPF", "HNRNP", "GGGAGG", "consensus"),
-        ("HNRNPH1", "HNRNPH1", "HNRNP", "GGGAGG", "consensus"),
-        ("HNRNPK", "HNRNPK", "HNRNP", "CCCUCC", "consensus"),
-        ("HNRNPL", "HNRNPL", "HNRNP", "ACACCA", "consensus"),
-        ("HNRNPM", "HNRNPM", "HNRNP", "GGGGUG", "consensus"),
-        # RBFOX family
-        ("RBFOX1", "RBFOX1", "RBFOX", "UGCAUG", "consensus"),
-        ("RBFOX2", "RBFOX2", "RBFOX", "UGCAUG", "consensus"),
-        ("RBFOX3", "RBFOX3", "RBFOX", "UGCAUG", "consensus"),
-        # PTBP family
-        ("PTBP1", "PTBP1", "PTBP", "UCUUCU", "consensus"),
-        ("PTBP2", "PTBP2", "PTBP", "UCUUCU", "consensus"),
-        # MBNL family
-        ("MBNL1", "MBNL1", "MBNL", "UGCUUU", "consensus"),
-        ("MBNL2", "MBNL2", "MBNL", "UGCUUU", "consensus"),
-        ("MBNL3", "MBNL3", "MBNL", "UGCUUU", "consensus"),
-        # NOVA family
-        ("NOVA1", "NOVA1", "NOVA", "UCAUY", "consensus"),
-        ("NOVA2", "NOVA2", "NOVA", "UCAUY", "consensus"),
-        # QKI
-        ("QKI", "QKI", "QKI", "ACUAAY", "consensus"),
-        # CELF family
-        ("CELF1", "CELF1", "CELF", "UGUUUG", "consensus"),
-        ("CELF2", "CELF2", "CELF", "UGUUUG", "consensus"),
-        ("CELF3", "CELF3", "CELF", "UGUUUG", "consensus"),
-        ("CELF4", "CELF4", "CELF", "UGUUUG", "consensus"),
-        ("CELF5", "CELF5", "CELF", "UGUUUG", "consensus"),
-        ("CELF6", "CELF6", "CELF", "UGUUUG", "consensus"),
-        # ELAVL family
-        ("ELAVL1", "ELAVL1", "ELAVL", "AUUUUA", "consensus"),
-        ("ELAVL2", "ELAVL2", "ELAVL", "AUUUUA", "consensus"),
-        ("ELAVL3", "ELAVL3", "ELAVL", "AUUUUA", "consensus"),
-        ("ELAVL4", "ELAVL4", "ELAVL", "AUUUUA", "consensus"),
-        # ESRP family
-        ("ESRP1", "ESRP1", "ESRP", "UGGUGG", "consensus"),
-        ("ESRP2", "ESRP2", "ESRP", "UGGUGG", "consensus"),
-        # RBMX
-        ("RBMX", "RBMX", "RBMX", "GAAGAA", "consensus"),
-        # TRA2 family
-        ("TRA2A", "TRA2A", "TRA2", "GAAGAA", "consensus"),
-        ("TRA2B", "TRA2B", "TRA2", "GAAGAA", "consensus"),
-        # FUS
-        ("FUS", "FUS", "FUS", "GGUGGU", "consensus"),
-        # TARDBP
-        ("TARDBP", "TARDBP", "TARDBP", "GUGUGU", "consensus"),
-    ]
-
-    motifs = []
-    for i, (motif_id, rbp_name, family, consensus, fmt) in enumerate(curated):
-        motifs.append({
-            "motif_id": f"CISBP_{i+1:04d}",
-            "motif_name": f"{rbp_name}_{consensus}",
-            "rbp_name": rbp_name,
-            "rbp_family": family,
-            "species": "Mus musculus",
-            "mouse_entry_or_ortholog": "curated",
-            "original_source": "CISBP-RNA literature consensus",
-            "motif_format": fmt,
-            "consensus": consensus,
-        })
-    return motifs
 
 
 # ---------------------------------------------------------------------------
@@ -901,8 +748,7 @@ def _create_cisbp_curated_list() -> list[dict]:
 
 
 def prepare_attract(output_dir: Path, processed_dir: Path,
-                    attract_source: Path = None,
-                    allow_placeholder: bool = False) -> dict:
+                    attract_source: Path) -> dict:
     """Prepare ATtRACT motifs for splicing-related RBPs.
 
     For official ATtRACT.zip: reads ATtRACT_db.txt + pwm.txt, joins on Matrix_id,
@@ -978,18 +824,8 @@ def prepare_attract(output_dir: Path, processed_dir: Path,
         except Exception as e:
             logger.error("Failed to parse ATtRACT source: %s", e)
 
-    # Hard-fail if no real data
     if not got_real_data:
-        if allow_placeholder:
-            logger.warning("No ATtRACT data found. Creating curated placeholder (dry-run only).")
-            motifs = _create_attract_curated_list()
-            source_note = "CURATED PLACEHOLDER — NOT FOR PUBLICATION"
-        else:
-            logger.error("No ATtRACT motifs obtained! "
-                         "Provide --attract-source or download from "
-                         "https://attract.cnic.es/")
-            logger.error("Or use --allow-placeholder-for-dry-run for testing only.")
-            sys.exit(1)
+        raise ValueError("No ATtRACT motifs obtained. Supply a valid --attract-source.")
 
     n_pwm = sum(1 for m in motifs if "pwm" in m)
     n_consensus = len(motifs) - n_pwm
@@ -1552,51 +1388,6 @@ def _parse_attract_text(content: str, source_name: str) -> list[dict]:
     return motifs
 
 
-def _create_attract_curated_list() -> list[dict]:
-    """Create curated ATtRACT-style motifs for splicing RBPs."""
-    # Slightly different from CISBP to capture ATtRACT-specific motifs
-    curated = [
-        ("SRSF1", "SRSF1", "SRSF", "Mus musculus", "GAAGAA", "consensus"),
-        ("SRSF2", "SRSF2", "SRSF", "Mus musculus", "SSNGAA", "consensus"),
-        ("SRSF3", "SRSF3", "SRSF", "Mus musculus", "CWCWCC", "consensus"),
-        ("SRSF5", "SRSF5", "SRSF", "Mus musculus", "GCRWCK", "consensus"),
-        ("SRSF7", "SRSF7", "SRSF", "Mus musculus", "GACGAY", "consensus"),
-        ("HNRNPA1", "HNRNPA1", "HNRNP", "Mus musculus", "UAGGGA", "consensus"),
-        ("HNRNPC", "HNRNPC", "HNRNP", "Mus musculus", "UUUUUC", "consensus"),
-        ("HNRNPF", "HNRNPF", "HNRNP", "Mus musculus", "GGGAGG", "consensus"),
-        ("HNRNPH1", "HNRNPH1", "HNRNP", "Mus musculus", "GGGAGG", "consensus"),
-        ("HNRNPL", "HNRNPL", "HNRNP", "Mus musculus", "ACACCA", "consensus"),
-        ("RBFOX1", "RBFOX1", "RBFOX", "Mus musculus", "UGCAUG", "consensus"),
-        ("RBFOX2", "RBFOX2", "RBFOX", "Mus musculus", "UGCAUG", "consensus"),
-        ("PTBP1", "PTBP1", "PTBP", "Mus musculus", "UCUUCU", "consensus"),
-        ("MBNL1", "MBNL1", "MBNL", "Mus musculus", "UGCUUU", "consensus"),
-        ("NOVA1", "NOVA1", "NOVA", "Mus musculus", "UCAUY", "consensus"),
-        ("NOVA2", "NOVA2", "NOVA", "Mus musculus", "UCAUY", "consensus"),
-        ("QKI", "QKI", "QKI", "Mus musculus", "ACUAAY", "consensus"),
-        ("CELF1", "CELF1", "CELF", "Mus musculus", "UGUUUG", "consensus"),
-        ("ELAVL1", "ELAVL1", "ELAVL", "Mus musculus", "AUUUUA", "consensus"),
-        ("ESRP1", "ESRP1", "ESRP", "Mus musculus", "UGGUGG", "consensus"),
-        ("ESRP2", "ESRP2", "ESRP", "Mus musculus", "UGGUGG", "consensus"),
-        ("TRA2B", "TRA2B", "TRA2", "Mus musculus", "GAAGAA", "consensus"),
-        ("FUS", "FUS", "FUS", "Mus musculus", "GGUGGU", "consensus"),
-        ("TARDBP", "TARDBP", "TARDBP", "Mus musculus", "GUGUGU", "consensus"),
-        ("RBMX", "RBMX", "RBMX", "Mus musculus", "GAAGAA", "consensus"),
-    ]
-
-    motifs = []
-    for i, (motif_id, rbp_name, family, species, consensus, fmt) in enumerate(curated):
-        motifs.append({
-            "motif_id": f"ATtRACT_{i+1:04d}",
-            "motif_name": f"{rbp_name}_{consensus}",
-            "rbp_name": rbp_name,
-            "rbp_family": family,
-            "species": species,
-            "mouse_entry_or_ortholog": "curated",
-            "original_source": "ATtRACT literature consensus",
-            "motif_format": fmt,
-            "consensus": consensus,
-        })
-    return motifs
 
 
 # ---------------------------------------------------------------------------
@@ -1610,17 +1401,25 @@ def main():
                         help="Base output directory (e.g., data/motif_analysis/01_motifs)")
     parser.add_argument("--species", default="Mus musculus",
                         help="Target species (default: Mus musculus)")
-    parser.add_argument("--allow-placeholder-for-dry-run", action="store_true", default=False,
-                        help="Allow curated placeholder motifs when real files are unavailable (dry-run only)")
-    parser.add_argument("--rescue-ese-source", type=Path, default=None,
+    parser.add_argument("--rescue-ese-source", type=Path, required=True,
                         help="Path to verified RESCUE-ESE hexamer list file (one hexamer per line)")
     parser.add_argument("--cisbp-source", type=Path, default=None,
                         help="Path to CISBP-RNA raw file (zip archive or MEME file)")
-    parser.add_argument("--attract-source", type=Path, default=None,
+    parser.add_argument("--attract-source", type=Path, required=True,
                         help="Path to ATtRACT raw file (tar.gz archive or PWM file)")
+    parser.add_argument("--allow-cisbp-download", action="store_true",
+                        help="Permit the historical CISBP-RNA network download")
     args = parser.parse_args()
+    if args.cisbp_source is not None and not args.cisbp_source.is_file():
+        parser.error("--cisbp-source must refer to an existing file")
+    if not (args.cisbp_source or args.allow_cisbp_download):
+        parser.error("Supply --cisbp-source or explicitly enable the historical download")
+    for attr in ("rescue_ese_source", "attract_source"):
+        if not getattr(args, attr).is_file():
+            option = attr.replace("_", "-")
+            parser.error(f"--{option} must refer to an existing file")
 
-    args.output_dir.mkdir(parents=True, exist_ok=True)
+    args.output_dir.mkdir(parents=True, exist_ok=False)
     processed_dir = args.output_dir / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1634,13 +1433,12 @@ def main():
     # CISBP-RNA
     cisbp_entry = prepare_cisbp_rna(args.output_dir, processed_dir, args.species,
                                      cisbp_source=args.cisbp_source,
-                                     allow_placeholder=args.allow_placeholder_for_dry_run)
+                                     allow_download=args.allow_cisbp_download)
     manifest_entries.append(cisbp_entry)
 
     # ATtRACT
     attract_entry = prepare_attract(args.output_dir, processed_dir,
-                                     attract_source=args.attract_source,
-                                     allow_placeholder=args.allow_placeholder_for_dry_run)
+                                     attract_source=args.attract_source)
     manifest_entries.append(attract_entry)
 
     # Write manifest

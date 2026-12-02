@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 """Publication-level QC for motif scanning pipeline.
 
 Addresses QC items 4-10 from prompt_qc.txt:

@@ -1,0 +1,137 @@
+data_id	local_placeholder	schema	version_scope	direct_consumers	transitive_consumers
+CT-META	inputs/CT-META	Sample_id; group | Biological replicate; counts vary by group	Verified 70 unique sample IDs and 16 adult +5 neonatal groups; five Data_id fields missing	F2D F2E FS7C C033	F3G F3I
+CT-GTF	inputs/CT-GTF	transcript_id gene_id seqname strand | GTF 1-based inclusive; reference GRCm39	GTF existence and previous Figure1C fingerprint; full isoform coordinates and FASTA/SQANTI versions unclosed	F1B F1C F3K C001 C007 C022 C023 C049	NONE
+CT-RT	inputs/CT-RT	transcriptID | TPM >0.1 in ≥3 samples; tissue mean >1; score; top1/top2	89,115 unique normalized IDs; Fig1M bins exact; independent TPM reproduction	F1L F1M FS6A FS6B FS6C FS6D FS7C TS2 C028	NONE
+CT-IOE	inputs/CT-IOE	event_id; alt/total transcript ID | Coordinate and strand encoded; alt subset of total	282172 valid unique event IDs; six repeated headers	F2B	NONE
+CT-PSI	inputs/CT-PSI	event_id × sample | PSI [0,1]; NA/NaN; 1e-12 float tolerance	282172 events and 70 samples, event set equals IOE	F2A F2B FS8A FS8B C009 C030	NONE
+CT-DOM	inputs/CT-DOM	group × genes; top transcript | top1/top2 and top1/sum of >0.1 tissue TPM	230912 unique group×gene; strict 141604 vs inclusive 141605	F2D F2E F2G TS4 C033	NONE
+CT-MOD	inputs/CT-MOD	candidate transcript position sample/tissue; genome-site keys pending | coverage × level (EMR); fraction/probability by caller	7.8G and 3.9G historical candidates; header lineage unclosed	NONE	F3A F3G F3I
+CT-MODA	inputs/CT-MODA	ASE event/transcript/tissue join | expression ratio and PSI, paired context unresolved	28M/46M candidate historical paths found	NONE	F4D C038
+CT-PD	inputs/CT-PD	protein group ID/master accession, peptide sequence | Protein group and high-confidence peptide evidence	R1 10094 unique group IDs; 5127 tdORF masters; 3709 peptide-supported; later group subclasses differ	NONE	FS20C FS20D FS20E FS20F FS20G FS20H FS20I FS20J FS20K FS20L FS20M
+CT-S5PD	inputs/CT-S5PD	mETP protein ID | Group presence and per-resource complete member class	34303 unique harmonized master IDs and complete 3-resource membership	NONE	F5B FS19A FS19B FS19C C003 C019 C040
+FT-MOD	inputs/FT-MOD	transcript × caller position × chemistry | input sample×mod_id vs mapped observations	Full map cardinality and source identities in ledger	NONE	F7B C048
+MOD-F4B	inputs/MOD-F4B	sample×mod_id×transcript×event×role, ASE×caller×level bin	July 4 historical counts; 105 cells matched	NONE	F4B
+MOD-F4D	inputs/MOD-F4D	transcript exon interval × signed 10 bp distance bin	20eb75e1208ee40987bb8c788be1d72fa72f0b388be91f8ac6e090dd7daf14ad	F4D C038	NONE
+MOD-S18B	inputs/MOD-S18B	chemistry, exon_bp, n	Verified KDE comparison, 2647343 intervals | SHA256 95dbabb219c72c57c64887729074db78232cc69d9f70a1cf4ee31e0f9eb3dab8	FS18B	NONE
+H2-MAP	inputs/H2-MAP	group via sample; event-role×versioned transcript×caller site	f4e0a87bfa3715c7c6eb27e9dff1d63fead6fa9d53616b24906b9c5f55d89cc8	F4C F4F FS18C TS5 C015 C039	NONE
+H2-BED	inputs/H2-BED	transcript×event-role, transcript space half-open	7fdb2399a4299d740807b487000567da71a2189b89714ab53fae91b3a343f894	F4C F4F FS18C TS5 C015 C039	NONE
+H2-PAT	inputs/H2-PAT	branch×tissue×event×transcript and modification pattern	21 SHA entries MCCS6H2_SOURCE_MANIFEST.tsv; use C for affected consumers	NONE	FS18C
+PROT-TISSUE	inputs/PROT-TISSUE	resource × mapped tissue × source class master-group counts	Historical component export verified; combined table identity remains separate	NONE	F5B FS19A FS19B FS19C C003 C019 C040
+MOD-F3G	inputs/MOD-F3G	transcript × group, modification pattern	C03 L45; S6E K02	NONE	F3G
+MOD-F3I	inputs/MOD-F3I	group × versioned transcript × coding region	S6E K24 checked 740882 unique rows and TPM join	NONE	F3I
+META-F2B	inputs/META-F2B	Sample_id, Organ_name, Gender; stage suffix constructed in B17	13985 bytes; SHA256 e33001a30b18e19bf07b0490c69ccc9cc8f6d21ff0bc874b1e3f07fb517a2e8f	F1H F1K F2A F2B F2H F2I FS1A FS1C FS6C FS6D FS8A FS8B TS1 TS2 C008 C009 C020 C027 C030 C034	NONE
+TPM_CURRENT	inputs/TPM_CURRENT	transcript L/S or gene L/S branch, model/gene ID and sample TPM	ONT transcript L 375661; SHA256 96797895114b34dd8c9c53822d80ad255d13390e891f2f367777836a85801efd	F1B F1C F1D F1E F1H F1K F1L F1M F2D F2E F2H F2I FS6A FS6B FS6C FS6D FS7C TS2 C001 C005 C007 C008 C022 C023 C024 C027 C028 C033 C034 C049	NONE
+TPM_HISTORICAL	inputs/TPM_HISTORICAL	legacy TPM cohort	SHA256 6487fa718055f1da06295024537b9d524ea53749735ea197e75c4983bd07b8c0; F1C historical reconciliation only	F1C C001 C007 C023 C049	NONE
+CAGE_TX_INTERSECT	inputs/CAGE_TX_INTERSECT	transcript TSS ±500 bp, transcript ID in V4	Named original intersection in A02; F1C output equivalence reproduced	F1C C001 C007 C023 C049	NONE
+CHROMATIN_GENE_INTERSECT	inputs/CHROMATIN_GENE_INTERSECT	gene TSS ±500 bp, gene ID in V4	Named original intersection in A02; F1C output equivalence reproduced	F1C C001 C007 C023 C049	NONE
+F1C_SUMMARY	inputs/F1C_SUMMARY	group × evidence category	375661 transcript models / eight cells | 722 bytes | SHA-256 00bf3acf193488f009a4c353508483c5a942aa0057dc23b4bd82f51fd4941c5f	F1C	NONE
+HISTORICAL_M29_GTF	inputs/HISTORICAL_M29_GTF	versioned reference gene ID / transcript ID, gene_type	Historical reference 142379 transcript IDs, F1D/E	F1D F1E FS6C FS6D C005 C024	NONE
+M29_TABLE_REFERENCE	inputs/M29_TABLE_REFERENCE	reference transcript ID, gene_name	Historical A10 table writer path; distinguish F1D/E historical reference	TS2 TS4	NONE
+METP_TRANSCRIPT_IDS	inputs/METP_TRANSCRIPT_IDS	transcript_id -> transcript_id_new	Exact input named in A10; archived bytes not hashed here	F3K TS2 TS4	NONE
+ONT_TPM_CSV	inputs/ONT_TPM_CSV	versioned transcript/sample keys	ONT sample-ordered transcript TPM	F1I F1J	NONE
+ILLUMINA_TPM_CSV	inputs/ILLUMINA_TPM_CSV	versioned transcript/sample keys	Illumina sample-ordered transcript TPM	F1I F1J	NONE
+M29_PLATFORM_REFERENCE	inputs/M29_PLATFORM_REFERENCE	versioned transcript/sample keys	Versioned platform-comparison transcript/exon annotation	F1I F1J	NONE
+F1IJ_CORRELATION_CSV	inputs/F1IJ_CORRELATION_CSV	sample, category, correlation statistic	630 historical keys, Pearson values and shared transcript counts match the historical table	F1I F1J	NONE
+F1G_DISTTABLE_RUN	inputs/F1G_DISTTABLE_RUN	platform × sample × readClassId × annotationTxId, readCount and compatible	140 original distTables, all named samples and 1680 bins reproduced exactly; Bambu 3.12.1 archive	F1G C025	NONE
+F1G_COUNTS	inputs/F1G_COUNTS	sample/platform × 12 bins; integer counts/denominator; ratio	1680 rows | SHA256 0ee2bc84b793f6129c9c743ce239141fcfeef839afbf5833cd27db483deaa4eb	F1G C025	NONE
+F1G_REFERENCE	inputs/F1G_REFERENCE	Bambu annotation from GENCODE mouse M29 named primary assembly GTF	Bambu 3.12.1 | SHA256 3dfe5d4d527597b936b0c99292fdcd3b048543f20f496721e8accb96e1e1bf49	NONE	F1G C025
+F3_ANY_COUNTS	inputs/F3_ANY_COUNTS	group × caller; any-sample counts	Named historical Figure 3A archived input; no upstream caller replay	F3A	NONE
+F3_ALL_COUNTS	inputs/F3_ALL_COUNTS	group × caller; all-sample counts	Named historical Figure 3A archived input; no upstream caller replay	F3A	NONE
+F3G_RATIOS	inputs/F3G_RATIOS	group × pattern fraction among expressed transcripts	Named historical Figure 3A archived input; no upstream caller replay	F3G	NONE
+F3I_TESTS	inputs/F3I_TESTS	region × group × pattern; counts, OR, P/FDR	Named historical Figure 3A archived input; no upstream caller replay	F3I	NONE
+F4B_JULY4_COUNTS	inputs/F4B_JULY4_COUNTS	caller × seven ASE types × five level bins	Named historical Figure 3A archived input; no upstream caller replay	F4B	NONE
+H2_TPM	inputs/H2_TPM	current long TPM with versioned transcript ID × 70 samples	SHA256 96797895114b34dd8c9c53822d80ad255d13390e891f2f367777836a85801efd	F3H F3K F4C F4F FS18C TS5 C015 C039	NONE
+H2_GROUPS	inputs/H2_GROUPS	Sample_id to group, 70 × 21	SHA256 774ff8fba8aaee4dbd77750e694f419e7622da03fd08c417d10958c83c1a76bc	F3E F3H F3K F4C F4F FS18C TS5 C015 C035 C039	NONE
+H2_PSI_PRIMARY	inputs/H2_PSI_PRIMARY	eligibility; event × 70 samples; source missing event_id header	SHA256 a197adc4614a2fd58e51019a60603d9a6d1d38121e66680a86b8244f547af2ad	F4C F4F FS18C TS5 C015 C039	NONE
+S18C_PSI_MEANS	inputs/S18C_PSI_MEANS	event × adult/neonatal stage mean PSI	Actual downstream numeric PSI; H2 source manifest	F4G FS18C C039	NONE
+S18C_EVENT_ROLES	inputs/S18C_EVENT_ROLES	event × transcript with black or grey role	Historical exact role RDS; H2 source manifest	F4G FS18C C039	NONE
+F4G_ARCHIVED_PATTERNS	inputs/F4G_ARCHIVED_PATTERNS	group × event × transcript modified pattern	Liver preserved; SHA256 7024c2000ebce79de0c5dd6e6b6d911dd91f067df482e192f6028516c9df0025	F4G	NONE
+F4C_C_RATIOS	inputs/F4C_C_RATIOS	C group × event × chemistry × arm, ratio	1442195 C rows and 63 group/chemistry slices	F4C F4F	NONE
+F4F_C_RATIOS	inputs/F4F_C_RATIOS	C group × event × modification pattern, ratio	147-test family, 137 BH<=0.05	F4C F4F TS5	NONE
+H2_C_SLICES	inputs/H2_C_SLICES	C group × event × transcript × modification/fraction/TPM	Exact H2 source ledger records all 63 checkpoint hashes; C element only	NONE	F4C F4F FS18C TS5 C039
+F2D_APPROVED_TSV	inputs/F2D_APPROVED_TSV	tissue × dominance and eligibility counts	139258 retained | 3699 bytes | SHA-256 fa85ede8a3579c156fdda2af197127ea7112913beab4082ec7605f40524b5e52	F2D	NONE
+F2E_APPROVED_TSV	inputs/F2E_APPROVED_TSV	version × tissue-count × transcript-count	84 accepted Solution A cells | 4101 bytes | SHA-256 ec4f5f201eaab1b96ad3e73a11fbff716fb0e500be6bfef8d8d7993391aa2931	F2E	NONE
+F5_SOURCECLASS_FIX	inputs/F5_SOURCECLASS_FIX	named presence, tissue and long source tables	Exact archived sourceclass-fix directory required by E01	F5B FS19A FS19B FS19C C003 C019 C040	NONE
+F5_NC_RAW_PRIMARY	inputs/F5_NC_RAW_PRIMARY	protein_id and raw-derived source class for nonzero abundance	Exact NC raw-primary source-class input, no search re-run	F5B FS19A FS19B FS19C C003 C019 C040	NONE
+AG_OBSERVED_SCORES	inputs/AG_SAVED_SCORES_ROOT/scores/drs_junction_alphagenome_scores.tsv	junction and matched pseudo or generator metadata	Verified saved-score statistical scope; no inference	FS10A FS10B FS10C FS10D C010 C031	NONE
+AG_PSEUDO_SCORES	inputs/AG_SAVED_SCORES_ROOT/scores/pseudo_junction_alphagenome_scores.tsv	junction and matched pseudo or generator metadata	Verified saved-score statistical scope; no inference	FS10A FS10B FS10C FS10D C010 C031	NONE
+AG_BACKGROUND	inputs/AG_SAVED_SCORES_ROOT/background/matched_pseudo_junction_summary.json	junction and matched pseudo or generator metadata	Verified saved-score statistical scope; no inference	FS10A FS10B FS10C FS10D C010 C031	NONE
+M5_B2B	inputs/M5_B2B	manifest-verified files | corrected-expanded complete-component global region summaries	Runtime stage manifest verification; exact SHA-256 via stage manifest	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
+M5_B2C	inputs/M5_B2C	manifest-verified files | global_rank_eligible site Fisher, rank concordance, adjusted sensitivity	Runtime stage manifest verification; exact SHA-256 via stage manifest	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
+M5_M3D	inputs/M5_M3D	manifest-verified files | source candidate keyed handoff	Runtime stage manifest verification; exact SHA-256 via stage manifest	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
+M5_S11_PLOT	inputs/M5_S11_PLOT or outputs/m5	six exact tsv plot source files	Hashes in 5.motifEnrichment/m5/plot_source.sha256	FS11A FS11B FS11C FS11D FS11E	NONE
+C311_A_COUNTS	inputs/C311_A_COUNTS	reference digest compatibility region, count	845 bytes SHA256 6b6df1cbf43c465915e5ff6ce673188b5362391d6f429cdd15e32b8edbd5d606	FS21A FS21B C043	NONE
+C311_B_COUNTS	inputs/C311_B_COUNTS	R1/R2 source × 11 selected-HSP bins	6993 bytes SHA256 a823a2ce63b9c7e55bcb2a8b6ba41fdbd73abdc6c81dbf5aa197d0c86fbdd0f4	FS21A FS21B C043	NONE
+C38_A_PROOF	inputs/C38_A_PROOF	historical standalone vector proof	24007 bytes SHA256 d87f3c6e764326c564abf5378a2347a120cba4a90b97a55ce02da4713d311881	FS21A FS21B C043	NONE
+PROT_R1_ISOFORM	inputs/PROT_R1_ISOFORM	reference build and protein/accession IDs	UniProt 2026_04 Swiss-Prot alternative isoforms; TS6 input manifest identifies checked source	NONE	FS21A FS21B TS6 C043
+PROT_R2_TREMBL	inputs/PROT_R2_TREMBL	reference build and protein/accession IDs	UniProt 2026_04 TrEMBL; TS6 input manifest identifies checked source	NONE	FS21A FS21B TS6 C043
+TS6_ORIGINAL_XLSX	inputs/TS6_ORIGINAL_XLSX	historical workbook, 10094 group IDs and 14 columns	Verified historical Table S6 input | 794567 bytes | SHA-256 0def503d451e811b60c857cc5fe754b02f4da382422cc52a204c611498c430a0	FS20A FS20B TS6 C002 C041 C049	NONE
+TS6_GROUP_AUDIT_XLSX	inputs/TS6_GROUP_AUDIT_XLSX	Full_master_group_audit keyed crosswalk	Verified historical Table S6 input | 739705 bytes | SHA-256 e6078650b182c771519747863444e10cf9e1b43ed84a4027d9eb1c43660eb8ec	TS6	NONE
+TS6_BASELINE_KEYS	inputs/TS6_BASELINE_KEYS	stable group/master ID plus original count keys	Verified historical Table S6 input | 631073 bytes | SHA-256 40220e075ad58e454536d015b6e8e6fd97825aa7cd782df1e4201d80c622e527	TS6	NONE
+TS6_COMPATIBILITY_COUNTS	inputs/TS6_COMPATIBILITY_COUNTS	group_id master accession and two distinct R1/R2 compatible backbone counts	Verified historical Table S6 input | 996825 bytes | SHA-256 4750af793be391ae7baadfcaa13b50eae8431a5dd5c06e4dc7025799638fe7e3	TS6	NONE
+F7B_MAPPED_COUNTS	inputs/F7B_MAPPED_COUNTS	caller × chr/position/strand/level bin counts	5e84441949b066d34185d1b5953b156d0dc3007dee5978286c020a33d854c8fe	F7B C048	NONE
+F7C_ORGAN_TPM	inputs/F7C_ORGAN_TPM	transcript ID × tissue, TSV TPM	Archived G01 exact input; historical F7B September chain outside this scope	F7C	NONE
+F7D_PD_TISSUE	inputs/F7D_PD_TISSUE	PD master × sample intensity	Archived G01 exact input; historical F7B September chain outside this scope	F7D C002	NONE
+S20C_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_A_protein_denominator_clarification.plot_data.tsv	named plot frame for S20C	113 bytes | SHA-256 b8a52aebf1ff2bee4b49ed27101bbfe42a4762228eddc59f012d84cdcaba340f	FS20C	NONE
+S20D_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_B1_uniprot_accession_detection_overlap.plot_data.tsv	named plot frame for S20D	61 bytes | SHA-256 7e551b143f8db33dc526f3bc956801d5b2957144e552f5c83a5585f799e7d49d	FS20D	NONE
+S20E_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_B2_uniprot_master_status_transition.plot_data.tsv	named plot frame for S20E	112 bytes | SHA-256 92babaf83016bc9424a7568637147a3add576cf4ba00d86f6ccbf2737244419c	FS20E	NONE
+S20F_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_B3_searchC_group_context_for_searchU_accessions.plot_data.tsv	named plot frame for S20F	512 bytes | SHA-256 216e89b2163bd0badf64a51b98352c75935d349c34d3454a2d730ae0cb589a82	FS20F	NONE
+S20G_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_C_PD_mapping_peptide_class_donut.plot_data.tsv	named plot frame for S20G	82 bytes | SHA-256 fb37b542c8b5fcc56230b973cc0f03079db6f755132d0c91111c8d0e2968e892	FS20G	NONE
+S20H_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_E_searchU_overlap_validation_predicted_only.plot_data.tsv	named plot frame for S20H	159 bytes | SHA-256 2c46ca5ed8d80b246534ec02aba359871214cf197f60b33346430dcbd54c971d	FS20H	NONE
+S20I_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_F_claim_strength_partition.plot_data.tsv	named plot frame for S20I	621 bytes | SHA-256 b99df4a0dfb063174d33755a821bc0f73227a367b59c43e00d27c7ca8a11aef0	FS20I	NONE
+S20J_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_G_qvalue_retention_predicted_only_supported.plot_data.tsv	named plot frame for S20J	95 bytes | SHA-256 a62c0d1772dedcef617e132551ad6b7ad6d2e1ce6b695dbfd892a22b6855439d	FS20J	NONE
+S20K_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_H_groupInfo_based_recurrence_SearchU_vs_SearchC.plot_data.tsv	named plot frame for S20K	379 bytes | SHA-256 47f40b56ffabc4c6afa727bffd5aa190d6c4e5e4efd09271310e861ff90d0010	FS20K	NONE
+S20L_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_I_short_orf_claim_strength_by_length_bin.plot_data.tsv	named plot frame for S20L	502 bytes | SHA-256 8f6f949f3514382ec13886420947bf549d38745ceb84d16787be85eb4223f34f	FS20L	NONE
+S20M_FRAME	inputs/S20_FRAME_DIRECTORY/FigS_J_short_orf_qvalue_retention_by_length_bin.plot_data.tsv	named plot frame for S20M	292 bytes | SHA-256 726db59b2f016e409b7c5db7719b849d4da567812dd0d98d6b9d38a54b528dbb	FS20M	NONE
+S20I_CRITERIA	inputs/S20_FRAME_DIRECTORY/claim_strength_partition_criteria_short.tsv	compact historical group-class labels and criteria	538 bytes | SHA-256 bddff400f64fc30c7792cf135b11056d1bfef865ef4a40ac6a53abaec9c64f93	FS20I	NONE
+S5C_CALLS	inputs/S5C_CALLS	sample × gene × called transcript and historical top_tpm	S6F saved source, full output regression completed	FS5C	NONE
+S5C_CHECKPOINT	inputs/S5C_CHECKPOINT	ont_long keyed by sample, gene, transcript	S6F saved source, full output regression completed	FS5C	NONE
+F3CD_POOLED_REGION	inputs/F3CD_POOLED_REGION	relative_loc, mod_type; pooled joined call observations	924c5d229a29f140979e7fd9459f39390f0f7f6544f30df0181cd40a6d0965cc	F3C F3D	NONE
+F3CD_TISSUE_REGION	inputs/F3CD_TISSUE_REGION	caller list with relative_loc and group per observation	b4687b4a114189a85d75d68252a29bf1f10d9a7b2b6a496ae6d16c7bd8551d69	F3C F3D	NONE
+F3B_CLASSIFY	inputs/F3B_CLASSIFY	Named caller list of biotype count tables with Var1 and Freq	069a991bc519954bb9cf302355bd436290e8ae1ff846c1bf5f5837dfa95825a5	F3B	NONE
+F3H_PATTERN	inputs/F3H_PATTERN	Group, transcript and disjoint caller pattern/chemistry counts	5d22a753b10e8e3fba5125847c8c8e442e2b07840beb264ae6e08d0d8d4f488b	F3H F3K	NONE
+F3H_BIOTYPE	inputs/F3H_BIOTYPE	Versioned transcript to historic transcript type	e8affe2cd786a912548bfb8008a11ff2fb7b46e42f571b16554f9778a87025ab	F3H	NONE
+F3H_PC_OVERLAP	inputs/F3H_PC_OVERLAP	Historical transcript IDs with overlap to protein-coding gene	27794e2372082ba608de775c5bd9743e35448ccea34f3bd9438bbeafd5803a90	F3H	NONE
+F3J_BIN_TESTS	inputs/F3J_BIN_TESTS	group × mod_stat × exp_level, num, roe, pvalue, fdr	b54344bf0ade79b2e2439095b173a9db587c381b9e48706e11f199b3ac66c917	F3J	NONE
+H2_C_CURATED_SLICES	inputs/H2_C_CURATED_SLICES	C group, event, transcript, caller ID, fraction, TPM; flat curated directory	Generated by the specified preceding stage	F4C F4F FS18C TS5	NONE
+H2_C_CURATED_PATTERNS	inputs/H2_C_CURATED_PATTERNS	C group, event, transcript, chemistry combination; flat curated directory	Generated by the specified preceding stage	FS18C C039	NONE
+H2_C_HEART_MEMBERS	inputs/H2_C_HEART_MEMBERS	event, stage, PSI, ASE, comparator membership	Generated by the specified preceding stage	FS18C	NONE
+H2_C_HEART_TESTS	inputs/H2_C_HEART_TESTS	14 tests, ASE × stage, count and p-value fields	Generated by the specified preceding stage	FS18C	NONE
+M5_STAGE_CONFIG	config/m5.local.json	JSON stage_dirs and stage_manifests for M1B2B, M1B2C, M3D	config/m5.example.json schema	FS11A FS11B FS11C FS11D FS11E TS3 C011 C032	NONE
+ASSEMBLED_PROTEOGENOMIC_GTF	inputs/ASSEMBLED_PROTEOGENOMIC_GTF	Assembly GTF used in proteogenomic ORF mapping	Named original scientific input or saved object; equivalence listed per stage.	NONE	TS7 TS8 C046
+DRS_MAPPED_READ_COUNTS	inputs/DRS_MAPPED_READ_COUNTS	Two columns, sample ID and mapped reads	Named original scientific input or saved object; equivalence listed per stage.	FS1A FS1C TS1 C020	NONE
+DRS_READ_COUNTS	inputs/DRS_READ_COUNTS	Var1 sample ID; Freq raw reads	Named original scientific input or saved object; equivalence listed per stage.	FS1A FS1C TS1 C020	NONE
+DRS_READ_LENGTHS	inputs/DRS_READ_LENGTHS	Read lengths V1/V2 and historical Organ_name	Named original scientific input or saved object; equivalence listed per stage.	NONE	NONE
+F1H_CORRELATION_ARCHIVE	inputs/F1H_CORRELATION_ARCHIVE	Named gene/transcript correlation data frames keyed by sample rownames; cor0 column	Named original scientific input or saved object; equivalence listed per stage.	F1H C027	NONE
+F2A_READ_TABLES	inputs/F2A_READ_TABLES	Two historical group and sample read summary TSVs	Named original scientific input or saved object; equivalence listed per stage.	NONE	NONE
+F4A_JUNCTION_SUMMARY	inputs/F4A_JUNCTION_SUMMARY	mod_type, signed distance, count and proportion above 0.5	Named original scientific input or saved object; equivalence listed per stage.	F4A	NONE
+F4E_REGIONAL_WIDTHS	inputs/F4E_REGIONAL_WIDTHS	sample/transcript/ASE/role/modification-pattern and exon_length	Named original scientific input or saved object; equivalence listed per stage.	F4E	NONE
+FS5B_ANNOTATED_QUANT	inputs/FS5B_ANNOTATED_QUANT	Archived outer join for checking prepared ONT and Illumina per-platform inputs; not directly substitutable for ont_annot or illumina_annot	Named original scientific input or saved object; equivalence listed per stage.	NONE	NONE
+FS5B_USAGE_ARCHIVE	inputs/FS5B_USAGE_ARCHIVE	70 samples, tx_tpm_spearman, tx_usage_spearman and retained feature count	Named original scientific input or saved object; equivalence listed per stage.	FS5B C027	NONE
+HEART_CANDIDATE_KEYS	inputs/HEART_CANDIDATE_KEYS	Caller-provided known S7 selection, one protein_id_new per row. Transcribe independently from the selected table; do not reselect.	Fixed provided list, not a nomination algorithm	TS7 C046	NONE
+HEART_CANDIDATE_QUANT	inputs/HEART_CANDIDATE_QUANT	Historical heart candidate abundance and missingness; same quant object as PROT_QUANT_GROUPS	Named original scientific input or saved object; equivalence listed per stage.	TS7 C046	NONE
+JUNCTION_OVERLAP_ARCHIVE	inputs/JUNCTION_OVERLAP_ARCHIVE	Caller overlap observations with signed junction_dist and fraction/level	Named original scientific input or saved object; equivalence listed per stage.	F3E C035	NONE
+MOD_QC_SAVED_FRAMES	inputs/MOD_QC_SAVED_FRAMES	06, 08 and 09 sample-level summary frames; inclusive EMR threshold family	Named original scientific input or saved object; equivalence listed per stage.	NONE	NONE
+ORF_CLASS_V2	inputs/ORF_CLASS_V2	orfname, classification_v2; coordinate and gene-biotype classification	Named original scientific input or saved object; equivalence listed per stage.	F5C F5G FS23A FS23B FS23C FS23D C044 C045	NONE
+PEP_INFO_HISTORICAL	inputs/PEP_INFO_HISTORICAL	pepID, pepSeq, ini_codon, transcriptID and coordinates	Named original scientific input or saved object; equivalence listed per stage.	F5D F5G F5I FS22B FS23A FS23B FS23C FS23D C044 C045	NONE
+PROT_ARITHMETIC_ABUNDANCE	inputs/PROT_ARITHMETIC_ABUNDANCE	Var1 protein master, group, Mean of PD expression; arithmetic scale	Named original scientific input or saved object; equivalence listed per stage.	F5G FS23A FS23B C045	NONE
+PROT_CONSERVATION	inputs/PROT_CONSERVATION	orf_id, phastcons, phylop; archived mean0 scores	Named original scientific input or saved object; equivalence listed per stage.	F5H FS23C FS23D C045	NONE
+PROT_DEP_HISTORICAL	inputs/PROT_DEP_HISTORICAL	Named tissues of row-keyed Adult, Neonatal, log2_FC statistics	Named original scientific input or saved object; equivalence listed per stage.	F5I C045	NONE
+PROT_FISHER_ARCHIVE	inputs/PROT_FISHER_ARCHIVE	Stored Fisher OR/P/FDR by group, protein class and quintile	Named original scientific input or saved object; equivalence listed per stage.	F5F C045	NONE
+PROT_ID_MAP	inputs/PROT_ID_MAP	protein_id, protein_id_new crosswalk	Named original scientific input or saved object; equivalence listed per stage.	F5I TS7 C045 C046	NONE
+PROT_PUBLIC_SUPPORT_IDS	inputs/PROT_PUBLIC_SUPPORT_IDS	Historical recognized protein IDs from supporting comparison	Named original scientific input or saved object; equivalence listed per stage.	NONE	TS7 TS8 C046
+PROT_QUANT_GROUPS	inputs/PROT_QUANT_GROUPS	Accepted protein master IDs on rows, samples on columns	Named original scientific input or saved object; equivalence listed per stage.	F5C F5D FS22B C044	NONE
+PROT_QUANT_HISTORICAL	inputs/PROT_QUANT_HISTORICAL	Historical protein master by sample intensities, NA nondetected	Named original scientific input or saved object; equivalence listed per stage.	F5E FS22C FS22F C044	NONE
+S16A_LEVEL_BINS	inputs/S16A_LEVEL_BINS	Caller list of tissue × right-closed level bins and Freq	Named original scientific input or saved object; equivalence listed per stage.	FS16A C035	NONE
+S18A_WINDOW_ARCHIVE	inputs/S18A_WINDOW_ARCHIVE	exon_id, right-closed 100 bp distance bin, sorted modification pattern	Named original scientific input or saved object; equivalence listed per stage.	FS18A	NONE
+S5D_DRS_JUNCTIONS	inputs/S5D_DRS_JUNCTIONS	Prepared sample_id, junction_id, annotated_junction table	Exact original intermediate schema, standalone serialized copy not identified	NONE	NONE
+S5D_ILLUMINA_JUNCTIONS	inputs/S5D_ILLUMINA_JUNCTIONS	Prepared sample_id, junction_id and unique_reads	Exact original intermediate schema, standalone serialized copy not identified	NONE	NONE
+S5D_SUPPORT_LONG	inputs/S5D_SUPPORT_LONG	sample × threshold × all/annotated/novel; numerator, denominator and support_rate	Observed 71,570-byte named historical intermediate; 5×70 rows for all, and corresponding annotated/novel rows.	FS5D C027	NONE
+S8_PSI_BY_TYPE	inputs/S8_PSI_BY_TYPE	Historical pair × event type and Spearman	Named original scientific input or saved object; equivalence listed per stage.	F2C FS8C FS8E C030	NONE
+S8_PSI_PAIRS	inputs/S8_PSI_PAIRS	Historical pair × PSI metrics and used_for_main_plot	Named original scientific input or saved object; equivalence listed per stage.	F2C FS8C FS8E C030	NONE
+S8_USAGE_PAIRS	inputs/S8_USAGE_PAIRS	Historical pair × usage Spearman and used_for_main_plot	Named original scientific input or saved object; equivalence listed per stage.	FS8D C030	NONE
+SAVED_CONSERVATION_TRACK_SUMMARIES	inputs/SAVED_CONSERVATION_TRACK_SUMMARIES	Historical bigWigAverageOverBed summaries with region and mean0; exact track version remains bounded	Named original scientific input or saved object; equivalence listed per stage.	NONE	NONE
+SITE_SPECIFICITY_LEVELS	inputs/SITE_SPECIFICITY_LEVELS	Caller list, caller-level score and tissue	Named original scientific input or saved object; equivalence listed per stage.	F3F C035	NONE
+SITE_SPECIFICITY_READS	inputs/SITE_SPECIFICITY_READS	Caller list, modified-read entropy score and ratio	Named original scientific input or saved object; equivalence listed per stage.	F3F C035	NONE
+SQANTI_CLASSIFICATION	inputs/SQANTI_CLASSIFICATION	SQANTI isoform and structural_category	Named original scientific input or saved object; equivalence listed per stage.	F1B C022	NONE
+UNIPROT_MOUSE_HISTORICAL	inputs/UNIPROT_MOUSE_HISTORICAL	Historical mouse Swiss-Prot FASTA headers and sequences	Named original scientific input or saved object; equivalence listed per stage.	F5D	NONE

@@ -1,6 +1,8 @@
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 library(tidyverse)
 
-TPM <- readRDS("~/Project/mouseDRS/data/1.Expression/TPM.RDS")
+TPM <- readRDS("data/1.Expression/TPM.RDS")
 
 genes <- substring(TPM[["transcript"]][["L"]]$ID,regexpr("_",TPM[["transcript"]][["L"]]$ID) + 1)
 transcript <- cbind(genes,TPM[["transcript"]][["L"]])
@@ -9,7 +11,7 @@ names(transcript)[2] <- "transcript"
 transcript <- reshape2::melt(transcript,id.vars = c("genes","transcript"))
 names(transcript)[3:4] <- c("samples","tpm")
 
-group <- openxlsx::read.xlsx("~/Project/mouseDRS/data/Samples.xlsx")
+group <- openxlsx::read.xlsx("data/Samples.xlsx")
 group$group <- ifelse(group$Gender == "Neonatal",paste0(group$Organ_name,"_",group$Gender),group$Organ_name)
 
 transcript <- left_join(transcript,group[,c("Sample_id","group")],by = c("samples" = "Sample_id"))
@@ -28,10 +30,10 @@ dominant <- plyr::ddply(tissue_mean,"group",function(x){
   })
 })
 
-saveRDS(dominant,"~/Project/mouseDRS/data/process/dominantTranscriptPerGene.RDS")
+saveRDS(dominant,"data/process/dominantTranscriptPerGene.RDS")
 
-dominant <- readRDS("~/Project/mouseDRS/data/process/dominantTranscriptPerGene.RDS")
-pdf("~/Project/mouseDRS/result/plot/1.5.DominantTranscriptTotalView.pdf",height = 6,width = 7)
+dominant <- readRDS("data/process/dominantTranscriptPerGene.RDS")
+pdf("result/plot/1.5.DominantTranscriptTotalView.pdf",height = 6,width = 7)
 for (i in unique(dominant$group)) {
   dominantSub <- dominant[dominant$group == i,]
   dominantSub$label <- ifelse(dominantSub$FC >= 2 & dominantSub$expRatio >= 0.5,"sig","not sig")

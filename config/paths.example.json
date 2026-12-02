@@ -1,0 +1,10 @@
+{
+  "data_root": "inputs",
+  "output_root": "outputs",
+  "M1B2B": {"directory": "inputs/M1B2B", "manifest": "inputs/M1B2B/OUTPUT_SHA256SUMS.tsv"},
+  "M1B2C": {"directory": "inputs/M1B2C", "manifest": "inputs/M1B2C/OUTPUT_SHA256SUMS.tsv"},
+  "M3D": {"directory": "inputs/M3D", "manifest": "inputs/M3D/OUTPUT_SHA256SUMS.tsv"},
+  "M4": {"directory": "inputs/M4", "manifest": "inputs/M4/OUTPUT_SHA256SUMS.tsv"},
+  "M2C": {"directory": "inputs/M2C", "manifest": "inputs/M2C/OUTPUT_SHA256SUMS.tsv"},
+  "M1B2A": {"directory": "inputs/M1B2A", "manifest": "inputs/M1B2A/OUTPUT_SHA256SUMS.tsv"}
+}

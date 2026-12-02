@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 """Summarize short-ORF claim strength and q-value retention QC."""
 
 from __future__ import annotations

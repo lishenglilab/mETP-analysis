@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Phase 4A-Rebuild Task A v2: Map SUPPA2 MX/AF/AL events to GTF exon graph.
+"""Historical phase-4 window extractor.
+
+Retained as a provenance record. It is excluded from the corrected R2 S11
+entrypoint. Use it only to inspect the historical window policy.
+
+Phase 4A-Rebuild Task A v2: Map SUPPA2 MX/AF/AL events to GTF exon graph.
 
 v2 fixes:
 - MXE: use get_mxe_windows() to derive exon bodies, then map to GTF

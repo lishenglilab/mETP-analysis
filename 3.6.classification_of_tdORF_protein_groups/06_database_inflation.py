@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Historical reference recipe. Paths are relative to a prepared scratch tree.
+# See docs/historical-recipes.md for prerequisites and authority.
 """Compute or collect database-inflation summaries from FASTA digestion."""
 
 from __future__ import annotations
