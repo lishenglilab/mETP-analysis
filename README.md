@@ -1,4 +1,4 @@
-# mETP manuscript analysis
+# mETP-analysis
 
 This repository contains the analysis and plotting code for the mouse direct RNA sequencing and proteogenomics atlas. The code starts at the named expression matrices, caller summaries, transcript annotations, or other saved objects specified for each calculation.
 
