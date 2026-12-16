@@ -33,6 +33,12 @@ The R scripts use packages named in each source, including ggplot2, data.table, 
 - [Reproduction boundaries](docs/REPRODUCIBILITY.tsv)
 - [Selected historical code](docs/historical-recipes.md)
 
+## v1.1.1 documentation update
+
+This documentation-only update aligns [reproduction statuses](docs/REPRODUCIBILITY.tsv) and [figure and claim notes](docs/FIGURE_CODE_MAP.tsv) with the revised manuscript.
+For claims C023, C024 and C028, see the `remaining` column for the revised values that supersede the historical labels.
+All analysis and plotting scripts are byte-identical to those in v1.1.0.
+
 ## License
 
 The analysis code in this repository is licensed under the MIT License. See [LICENSE](LICENSE). External tools, libraries, references, and input data remain subject to their applicable terms.
