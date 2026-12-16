@@ -33,6 +33,15 @@ The R scripts use packages named in each source, including ggplot2, data.table, 
 - [Reproduction boundaries](docs/REPRODUCIBILITY.tsv)
 - [Selected historical code](docs/historical-recipes.md)
 
+## v1.1.2 documentation update
+
+This update builds on v1.1.1 and corrects two notes in the [figure and claim map](docs/FIGURE_CODE_MAP.tsv). F2D identifies the sum of the group numerators and the denominator for uterus. FS20F distinguishes Search-U master protein groups from distinct UniProt accessions and specifies which accessions enter the plotted percentages.
+All analysis and plotting scripts and `LICENSE` are byte-identical to their v1.1.0 versions.
+
+In [REPRODUCIBILITY.tsv](docs/REPRODUCIBILITY.tsv), `scientific_status` (`PASS-V`, `PASS-L`, `LIMITED`, `MANUAL`, `EXEMPT`) summarizes the reconciliation of manuscript claims with data within the recorded scope.
+The `start` column in that table and `evidence` in [FIGURE_CODE_MAP.tsv](docs/FIGURE_CODE_MAP.tsv) describe which stages the repository scripts cover. Some `PASS-V` or `PASS-L` results were verified from archived outputs without a standalone script for that stage.
+`PARSED_UNEXECUTED` marks curated scripts that were parsed but not rerun on the full archived inputs.
+
 ## v1.1.1 documentation update
 
 This documentation-only update aligns [reproduction statuses](docs/REPRODUCIBILITY.tsv) and [figure and claim notes](docs/FIGURE_CODE_MAP.tsv) with the revised manuscript.
